@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirDeck AI</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <section>
+      <p class="subtitle">Touchless Presentation Controller</p>
+      <h1>PresentDeck AI</h1>
+    </section>
+
+    <div class="actions">
+      <label class="upload-btn">
+        Upload Deck
+        <input
+          id="deckUpload"
+          type="file"
+          accept="application/pdf,image/png,image/jpeg,image/webp,.ppt,.pptx"
+          multiple
+          hidden
+        />
+      </label>
+
+      <button id="startCameraBtn" class="primary-btn">
+        Start Camera
+      </button>
+
+      <button id="fullscreenBtn" class="secondary-btn">
+        Fullscreen
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- Presentation Area -->
+    <section class="presentation-panel">
+
+      <div id="slideStage" class="slide-stage">
+
+        <canvas id="slideCanvas"></canvas>
+        <img id="slideImage" alt="Presentation slide" />
+
+        <!-- Slide 1 -->
+        <article class="slide active">
+          <p class="slide-label">Demo</p>
+          <h2>AirDeck AI</h2>
+          <p>Control presentations using hand gestures.</p>
+
+          <div class="tags">
+            <span>AI Vision</span>
+            <span>Gesture Control</span>
+            <span>Touchless</span>
+          </div>
+        </article>
+
+        <!-- Slide 2 -->
+        <article class="slide">
+          <p class="slide-label">Workflow</p>
+          <h2>How It Works</h2>
+
+          <div class="pipeline">
+            <span>Camera</span>
+            <span>Hand Tracking</span>
+            <span>Gesture Detection</span>
+            <span>Slide Action</span>
+          </div>
+        </article>
+
+        <!-- Slide 3 -->
+        <article class="slide">
+          <p class="slide-label">Controls</p>
+          <h2>Gesture Map</h2>
+
+          <ul class="gesture-list">
+            <li>
+              <strong>Peace Swipe Left</strong>
+              <span>Next Slide</span>
+            </li>
+
+            <li>
+              <strong>Peace Swipe Right</strong>
+              <span>Previous Slide</span>
+            </li>
+
+            <li>
+              <strong>Point Finger</strong>
+              <span>Laser Pointer</span>
+            </li>
+
+            <li>
+              <strong>Pinky Finger</strong>
+              <span>Start Timer</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Slide 4 -->
+        <article class="slide">
+          <p class="slide-label">Applications</p>
+          <h2>Use Cases</h2>
+
+          <p>
+            Useful for seminars, project demos, classrooms,
+            online teaching, and touch-free presentations.
+          </p>
+        </article>
+
+        <div id="laserDot" class="laser-dot"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="deck-controls">
+        <button id="prevBtn" class="nav-btn">&lt;</button>
+
+        <div class="progress-area">
+          <strong id="slideCounter">1 / 4</strong>
+
+          <div class="progress-bar">
+            <span id="progressFill"></span>
+          </div>
+        </div>
+
+        <button id="nextBtn" class="nav-btn">&gt;</button>
+      </div>
+    </section>
+
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Camera -->
+      <section class="panel camera-panel">
+
+        <div class="panel-header">
+          <div>
+            <p class="subtitle">Live Tracking</p>
+            <h2>Gesture Camera</h2>
+          </div>
+
+          <span id="aiStatus" class="status">Idle</span>
+        </div>
+
+        <div class="camera-box">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+
+          <div id="cameraMessage" class="camera-message">
+            Start camera to begin gesture tracking
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Deck Info -->
+      <section class="panel info-panel">
+        <p class="subtitle">Deck</p>
+
+        <div class="deck-info">
+          <strong id="deckName">Built-in Demo</strong>
+          <span id="deckType">
+            Upload your own PDF or presentation images.
+          </span>
+        </div>
+      </section>
+
+
+      <!-- Gesture Detection -->
+      <section class="panel status-panel">
+        <p class="subtitle">Detected Gesture</p>
+
+        <div class="gesture-panel">
+          <span id="gestureName">No Gesture</span>
+          <strong id="confidenceText">0%</strong>
+        </div>
+
+        <div class="confidence-bar">
+          <span id="confidenceFill"></span>
+        </div>
+      </section>
+
+
+      <!-- Stats -->
+      <section class="panel stats-grid">
+
+        <div>
+          <p class="subtitle">Timer</p>
+          <strong id="timerText">00:00</strong>
+        </div>
+
+        <div>
+          <p class="subtitle">Pointer</p>
+          <strong id="pointerText">Off</strong>
+        </div>
+      </section>
+
+
+      <!-- Gesture Guide -->
+      <section class="panel guide-panel">
+        <p class="subtitle">Gesture Guide</p>
+
+        <div class="guide-list">
+
+          <div>
+            <span>✌</span>
+            <strong>Swipe Left</strong>
+            <small>Next</small>
+          </div>
+
+          <div>
+            <span>✌</span>
+            <strong>Swipe Right</strong>
+            <small>Previous</small>
+          </div>
+
+          <div>
+            <span>☝</span>
+            <strong>Pointer</strong>
+            <small>Laser</small>
+          </div>
+
+          <div>
+            <span>🤙</span>
+            <strong>Pinky</strong>
+            <small>Timer</small>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Logs -->
+      <section class="panel log-panel">
+        <p class="subtitle">Activity</p>
+
+        <div id="eventLog" class="event-log">
+          <p>Waiting for gesture...</p>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+
+  <!-- MediaPipe -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/hands.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>

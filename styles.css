@@ -1,0 +1,595 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  background: #0f172a;
+  color: white;
+  min-height: 100vh;
+}
+
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 32px;
+
+  background: #111827;
+  border-bottom: 1px solid #1f2937;
+}
+
+.topbar h1 {
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button,
+.upload-btn {
+  border: none;
+  outline: none;
+
+  padding: 12px 18px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.primary-btn {
+  background: #14b8a6;
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #0d9488;
+}
+
+.secondary-btn,
+.upload-btn,
+.nav-btn {
+  background: #1e293b;
+  color: white;
+}
+
+.secondary-btn:hover,
+.upload-btn:hover,
+.nav-btn:hover {
+  background: #334155;
+}
+
+
+/* =========================
+   LAYOUT
+========================= */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.6fr 420px;
+
+  gap: 24px;
+
+  padding: 24px;
+
+  height: calc(100vh - 100px);
+}
+
+
+/* =========================
+   PRESENTATION
+========================= */
+
+.presentation-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.slide-stage {
+  position: relative;
+
+  flex: 1;
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #f8fafc,
+    #e2e8f0
+  );
+
+  min-height: 650px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide {
+  display: none;
+  text-align: center;
+  max-width: 700px;
+  padding: 40px;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide-label {
+  color: #64748b;
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.slide h2 {
+  font-size: 72px;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.slide p {
+  color: #475569;
+  font-size: 24px;
+  line-height: 1.6;
+}
+
+
+/* =========================
+   TAGS
+========================= */
+
+.tags {
+  margin-top: 28px;
+
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tags span {
+  background: white;
+  color: #0f172a;
+
+  padding: 10px 16px;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   PIPELINE
+========================= */
+
+.pipeline {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  margin-top: 30px;
+}
+
+.pipeline span {
+  background: white;
+  color: #0f172a;
+
+  padding: 16px 22px;
+
+  border-radius: 16px;
+
+  font-weight: 600;
+}
+
+
+/* =========================
+   GESTURE LIST
+========================= */
+
+.gesture-list {
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  margin-top: 30px;
+}
+
+.gesture-list li {
+  background: white;
+
+  color: #0f172a;
+
+  border-radius: 18px;
+
+  padding: 18px 22px;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.deck-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.progress-area {
+  flex: 1;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #1e293b;
+
+  border-radius: 999px;
+
+  overflow: hidden;
+
+  margin-top: 8px;
+}
+
+.progress-bar span {
+  display: block;
+
+  height: 100%;
+
+  width: 25%;
+
+  background: #14b8a6;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  overflow-y: auto;
+}
+
+
+/* =========================
+   PANELS
+========================= */
+
+.panel {
+  background: #111827;
+
+  border: 1px solid #1f2937;
+
+  border-radius: 22px;
+
+  padding: 20px;
+}
+
+.panel h2 {
+  font-size: 22px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 18px;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+  background: #1e293b;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+}
+
+.status.live {
+  background: #14b8a6;
+  color: white;
+}
+
+
+/* =========================
+   CAMERA
+========================= */
+
+.camera-box {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  background: #020617;
+
+  aspect-ratio: 4 / 3;
+}
+
+video,
+#overlay {
+  width: 100%;
+  height: 100%;
+
+  position: absolute;
+  inset: 0;
+
+  object-fit: cover;
+}
+
+.camera-message {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #94a3b8;
+
+  z-index: 10;
+}
+
+.camera-message.hidden {
+  display: none;
+}
+
+
+/* =========================
+   GESTURE PANEL
+========================= */
+
+.gesture-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 12px;
+}
+
+.confidence-bar {
+  height: 8px;
+
+  background: #1e293b;
+
+  border-radius: 999px;
+
+  overflow: hidden;
+}
+
+.confidence-bar span {
+  display: block;
+
+  height: 100%;
+
+  width: 0%;
+
+  background: #14b8a6;
+}
+
+
+/* =========================
+   STATS
+========================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 16px;
+}
+
+
+/* =========================
+   GUIDE
+========================= */
+
+.guide-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+  margin-top: 18px;
+}
+
+.guide-list div {
+  background: #0f172a;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 16px;
+
+  padding: 16px;
+}
+
+.guide-list span {
+  font-size: 24px;
+}
+
+.guide-list strong {
+  display: block;
+  margin-top: 10px;
+}
+
+.guide-list small {
+  color: #94a3b8;
+}
+
+
+/* =========================
+   LOGS
+========================= */
+
+.event-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.event-log p {
+  background: #0f172a;
+
+  padding: 12px;
+
+  border-radius: 12px;
+
+  color: #cbd5e1;
+
+  font-size: 14px;
+}
+
+
+/* =========================
+   LASER POINTER
+========================= */
+
+.laser-dot {
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+
+  background: red;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  transform: translate(-50%, -50%);
+
+  box-shadow: 0 0 18px red;
+}
+
+.laser-dot.on {
+  opacity: 1;
+}
+
+
+/* =========================
+   PDF / IMAGE
+========================= */
+
+#slideCanvas,
+#slideImage {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  display: none;
+}
+
+#slideCanvas.active,
+#slideImage.active {
+  display: block;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+  .layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .sidebar {
+    overflow: visible;
+  }
+
+  .slide h2 {
+    font-size: 52px;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .topbar {
+    flex-direction: column;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .slide h2 {
+    font-size: 42px;
+  }
+
+  .slide p {
+    font-size: 18px;
+  }
+
+  .guide-list {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
